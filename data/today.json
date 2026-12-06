@@ -1,120 +1,115 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-06",
   "picks": [
     {
       "paper": {
-        "id": "2209.00796",
-        "title": "Diffusion Models: A Comprehensive Survey of Methods and Applications",
-        "abstract": "Diffusion models have emerged as a powerful new family of deep generative models with record-breaking performance in many applications, including image synthesis, video generation, and molecule design. In this survey, we provide an overview of the rapidly expanding body of work on diffusion models, categorizing the research into three key areas: efficient sampling, improved likelihood estimation, and handling data with special structures. We also discuss the potential for combining diffusion models with other generative models for enhanced results. We further review the wide-ranging applications of diffusion models in fields spanning from computer vision, natural language processing, temporal data modeling, to interdisciplinary applications in other scientific disciplines. This survey aims to provide a contextualized, in-depth look at the state of diffusion models, identifying the key areas of focus and pointing to potential areas for further exploration. Github: https://github.com/YangLing0818/Diffusion-Models-Papers-Survey-Taxonomy",
+        "id": "2612.05225",
+        "title": "SHARK: A Sequential Head for Agentic Roadmaps over Evolving ToolKits",
+        "abstract": "Function-calling large language model (LLM) agents must plan dependencies across tools and adapt each call to intermediate observations. Existing planners are usually trained separately from the executor. Their plans can be structurally valid yet difficult for the target model to execute. Toolkits also evolve after deployment, but planner updates often require retraining, replay, or growing textual memory. We introduce SHARK, an executor-grounded planner that shares the target model's frozen backbone. During training, SHARK retains teacher-proposed routes with positive target-executor outcomes and fits them with a compact sequential head. During inference, the head provides a non-binding roadmap before execution. The native LM head still generates arguments and revises actions from tool observations. This shared-backbone design removes the need for a separate planner LM. Recursive sufficient-statistic updates incorporate new tools without storing previous tasks. Across three executor families and two tool-use benchmarks, SHARK leads five of six settings and outperforms the strongest baseline by up to 6.64 percentage points. On a continual BFCL stream, SHARK improves AULC by 7.74 points over the strongest baseline without replay. Crossed planner-executor analysis confirms that useful planning depends on whether the executor can realize the roadmap. SHARK therefore provides executor-compatible global guidance and replay-free adaptation for evolving multi-tool agents.",
         "authors": [
-          "Ling Yang",
-          "Zhilong Zhang",
-          "Yang Song",
-          "Shenda Hong",
-          "Runsheng Xu",
-          "Yue Zhao",
-          "Ying-Xia Shao",
-          "Wentao Zhang",
-          "Ming-Hsuan Yang",
-          "Bin Cui"
-        ],
-        "published": "2022-09-02",
-        "url": "https://www.semanticscholar.org/paper/e342165a614588878ad0f4bc9bacf3905df34d08",
-        "pdf_url": "https://dl.acm.org/doi/pdf/10.1145/3626235",
-        "venue": "ACM Computing Surveys",
-        "arxiv_id": "2209.00796",
-        "doi": "10.1145/3626235",
-        "s2_id": "e342165a614588878ad0f4bc9bacf3905df34d08",
-        "citation_count": 2606,
-        "influential_citation_count": 80,
-        "hf_upvotes": null,
-        "source_lanes": [],
-        "source_reason": "essential on 'vision-language and generative image/video models'"
-      },
-      "lane": "essential",
-      "depth": "deep",
-      "score": 1.0,
-      "why": "Since you are tracking vision-language and generative image/video models, this foundational survey provides the structured taxonomy you need to ground your understanding of the underlying math and sampling mechanics. Rather than just chasing benchmarks, it clearly maps out the core formulations of score-based and denoising diffusion frameworks that subsequent papers continually build upon.",
-      "payoff": "You will gain a mental map of how diffusion objectives, noise schedulers, and conditioning mechanisms interlock, helping you evaluate architectural changes in modern generative models.",
-      "led_from": []
-    },
-    {
-      "paper": {
-        "id": "2612.04936",
-        "title": "Copanion: Towards a Trustworthy Autonomous Research Agent",
-        "abstract": "Autonomous research is attracting growing interest, with promising progress toward accelerating scientific discovery and AI research and development. However, current systems can stagnate in local exploration and produce hallucinated or insufficiently validated findings. Their expanding research trajectories also make it difficult for researchers to assess progress, scrutinize evidence, and intervene effectively. To address these challenges, we propose three core principles for Trustworthy Auto-Research: Self-Improvement, Auditability, and Human Agency. Guided by these principles, we introduce Copanion, an AI research agent that combines autonomous exploration with effective, intermittent human participation. Copanion integrates experience-driven method evolution, structured evidence contracts, and interactive Generative-UI Reports, alongside proactive and reactive human steering and budget-aware execution. Across open-ended scientific research, ML engineering, and LLM post-training tasks, Copanion improves paper-review scores by 7.0% over the strongest baseline, develops recommender models surpassing human-designed SOTA and Codex-developed methods, and achieves 25% higher reasoning accuracy than Codex on post-training. Evidence audits show greater artifact completeness with 51.7% fewer file reads per claim than the best baseline, while case studies demonstrate how human steering corrects goal drift and renews stalled exploration. Copanion provides a practical foundation for trustworthy autonomous research, uniting sustained scientific progress with auditable evidence and human agency.",
-        "authors": [
-          "Xiaohe Bo",
-          "Ruifeng Hu",
-          "Jianxun Lian",
-          "Haotian Li",
-          "Ji Zhu",
-          "Hao Liao",
-          "Xu Chen"
+          "Shuquan Man",
+          "Huiping Zhuang"
         ],
         "published": "2026-12-03",
-        "url": "https://arxiv.org/abs/2612.04936",
-        "pdf_url": "https://arxiv.org/pdf/2612.04936",
-        "venue": "arXiv",
-        "arxiv_id": "2612.04936",
+        "url": "https://arxiv.org/abs/2612.05225",
+        "pdf_url": "https://arxiv.org/pdf/2612.05225v1",
+        "venue": "arXiv cs.AI",
+        "arxiv_id": "2612.05225",
         "doi": null,
         "s2_id": null,
         "citation_count": null,
         "influential_citation_count": null,
         "hf_upvotes": null,
         "source_lanes": [
-          "field"
+          "niche"
         ],
-        "source_reason": "trending on HF Daily Papers"
+        "source_reason": "new on arXiv"
       },
       "lane": "niche",
-      "depth": "skim",
-      "score": 0.5794,
-      "why": "This paper addresses agent evaluation and autonomous workflows applied directly to ML engineering and post-training tasks, aligning with your primary focus. Rather than just reporting a leaderboard win, it introduces concrete architectural mechanisms like structured evidence contracts and experience-driven method evolution to prevent agent hallucination and goal drift.",
-      "payoff": "You will gain a practical blueprint for integrating human-in-the-loop steering and auditability into multi-agent experimentation loops, which you can directly adapt for your own agent pipelines.",
+      "depth": "deep",
+      "score": 0.5762,
+      "why": "This paper targets the exact friction point in tool-use agents where separately trained planners output valid graphs that the execution LLM fails to run. By freezing the backbone and training a lightweight sequential head that shares weights with the native LM head, it offers a design pattern you can easily prototype on standard hardware.",
+      "payoff": "You will learn how to build an executor-grounded roadmap head that guides multi-step tool calls without requiring a separate planner model or replay buffers for evolving toolkits.",
       "led_from": []
     },
     {
       "paper": {
-        "id": "2610.17043",
-        "title": "Neos: Learning to Interleave Search and Visual Reasoning",
-        "abstract": "Recent multimodal deep search agents have advanced tool use and visual content retrieval, yet they still struggle to convert intermediate visual evidence into actionable guidance for subsequent search, limiting their effectiveness in long-horizon settings. To address this gap, we present Neos, a multimodal deep search framework that learns both how to acquire evidence and how to use it to guide subsequent decisions. To make this coupling learnable, Neos constructs training tasks with intermediate visual dependencies while filtering out textual shortcuts, and introduces a lightweight, trainable Multimodal Evidence Interface (MEI) that transforms retrieved content into goal-conditioned observations. At its core, an agent-environment co-evolution procedure treats MEI as a co-adaptive component of this loop. Specifically, reference-guided credit assignment uses verified successful trajectories to localize critical policy errors while preserving credit for useful decisions in failed searches, whereas rollout feedback selects informative local evidence-processing interactions for MEI supervised fine-tuning (SFT). By alternating policy reinforcement learning (RL) with MEI SFT, Neos allows the policy's evolving evidence requests to shape MEI training and the adapted MEI to reshape subsequent observations, closing the loop between evidence acquisition and evidence-conditioned action. Across ten benchmarks, Neos-9B and Neos-35B demonstrate leading performance among specialized multimodal deep-search agents.",
+        "id": "doi:10.1145/3786335.3813122",
+        "title": "Dossier: Deep Research via Ledger-Driven Branching Search and Query Encoding Learning",
+        "abstract": "Deep research requires synthesizing information across fragmented sources. Existing ReAct-like agents for such multi-hop retrieval typically rely on long linear search trajectories, where early retrieval failures compound over time. We introduce Dossier, a deep research agent that replaces linear paths with locally parallel, branching search managed by a persistent Research Ledger. The Ledger explicitly tracks claims, contradictions, and information gaps, continuously updating as new evidence is synthesized. To improve the quality of each retrieval step, we introduce Evidence-Aligned Query Learning (EAQL), a training mechanism that fine-tunes query encoders to condition on the Research Ledger. This ensures that generated queries are contextually grounded in the agent’s evolving state rather than isolated prompts. Our evaluation demonstrates that Dossier’s branching architecture improves end-to-end accuracy on BrowseComp-Plus by 23 percentage points and HoVer by 29 percentage points across multiple LLM models.",
         "authors": [
-          "Ekko He",
-          "Jack Hong",
-          "Shi-Lin Yan",
-          "Xin-Tong Zhang",
-          "Yu-Jie Zhang",
-          "Wen-Jie Li",
-          "Hao-Ran Sun",
-          "Kai-Xun Jiang",
-          "Ji-Yuan Fu",
-          "Guan-Nan Zhang",
-          "Hong-Wei Xue"
+          "Om Chabra",
+          "Noah Ziems",
+          "Meng Jiang",
+          "Omar Khattab",
+          "Hari Balakrishnan"
         ],
-        "published": "2026-10-12",
-        "url": "https://www.semanticscholar.org/paper/bee1371926973ba37465e7f9ef484aec6f4f8705",
-        "pdf_url": "https://arxiv.org/pdf/2610.17043",
-        "venue": "arXiv",
-        "arxiv_id": "2610.17043",
-        "doi": null,
-        "s2_id": "bee1371926973ba37465e7f9ef484aec6f4f8705",
-        "citation_count": 2,
-        "influential_citation_count": 1,
+        "published": "2026-05-26",
+        "url": "https://www.semanticscholar.org/paper/bec9b4ee0cf2b4f9ce0d8593182a8956352d6905",
+        "pdf_url": "https://doi.org/10.1145/3786335.3813122",
+        "venue": "CAIS",
+        "arxiv_id": null,
+        "doi": "10.1145/3786335.3813122",
+        "s2_id": "bec9b4ee0cf2b4f9ce0d8593182a8956352d6905",
+        "citation_count": 1,
+        "influential_citation_count": 0,
         "hf_upvotes": null,
         "source_lanes": [
           "neighbourhood"
         ],
-        "source_reason": "S2 recommendation from your reads"
+        "source_reason": "cited by 2610.15208"
       },
       "lane": "neighbourhood",
       "depth": "skim",
-      "score": 0.5156,
-      "why": "This paper tackles the critical failure mode of multimodal agents—how to bridge the gap between visual retrieval and long-horizon reasoning without relying on text shortcuts. It introduces a clean, explicit mechanism via a lightweight Multimodal Evidence Interface (MEI) trained through alternating policy RL and supervised fine-tuning, avoiding opaque end-to-end heuristics.",
-      "payoff": "You will understand how to implement a co-evolutionary loop between evidence acquisition and action, and you can adapt their MEI design concept to ground your own vision-language agent workflows on a single GPU.",
+      "score": 0.5297,
+      "why": "This paper directly addresses multi-hop reasoning and agentic information retrieval, replacing brittle linear ReAct loops with an explicit ledger-driven branching search. It provides clear ablations on how tracking claims, contradictions, and information gaps prevents compounding retrieval failures.",
+      "payoff": "You will understand how to implement a persistent research ledger and fine-tune query encoders to condition on an agent's evolving state rather than isolated prompts.",
+      "led_from": []
+    },
+    {
+      "paper": {
+        "id": "2612.06137",
+        "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
+        "abstract": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false alarms, while slow autoregressive decoding hardcodes one blocking policy. We present PrismGuard, a runtime protection framework built around structured risk signals rather than monolithic verdicts. A State Tracker incrementally summarizes confirmed history into two isolated, verdict-free fields: Task Intent (user goals and restrictions) and Execution Environment (action progress and source-tagged observations), keeping pending tool arguments literal. A question-conditioned Signal Guard reads this state, the pending call, and typed safety questions in one forward pass, scoring all legal answer options in parallel with zero decoded tokens. Deterministic rules combine these signals, letting operators tune blocking strictness or append questions for unseen domains without retraining. Across four offline action-safety benchmarks, PrismGuard reaches up to 91.02% F1 and outperforms baselines by up to 10.60 F1 points on multi-step STAC attacks, while generative state compression cuts false-positive rates (FPR) on every benchmark by up to 22.95 percentage points over fixed truncation. On unseen contextual privacy risks (PrivacyLens), appending three questions to the frozen TS-Bench Guard yields 75.13% F1 at 10.73% FPR, outperforming prompt-adapted baselines by 3.89 to 49.75 F1 points with 57.63 points lower FPR than persistent security memory. In closed-loop deployments with host replanning, the same frozen Guard cuts Qwen3.6 attack success from 36.58% to 8.26% on AgentDojo and 36.36% to 15.19% on AgentDyn, retaining 89.41% AgentDojo benign utility at 138.7 ms mean Guard wait time, 5.2x to 115x faster than baselines.",
+        "authors": [
+          "Tiancheng Zhu",
+          "Mingjie Chen",
+          "Mingxue Zhang",
+          "Tian Gao",
+          "Rui Yang",
+          "Yuxuan Xi",
+          "Chaohui Xu",
+          "Shifeng Peng",
+          "Shuang Huang",
+          "Junhua Liu",
+          "Cong Liu",
+          "Guoping Hu",
+          "Kui Ren"
+        ],
+        "published": "2026-12-03",
+        "url": "https://arxiv.org/abs/2612.06137",
+        "pdf_url": "https://arxiv.org/pdf/2612.06137v1",
+        "venue": "arXiv cs.CR",
+        "arxiv_id": "2612.06137",
+        "doi": null,
+        "s2_id": null,
+        "citation_count": null,
+        "influential_citation_count": null,
+        "hf_upvotes": 37,
+        "source_lanes": [
+          "niche",
+          "field"
+        ],
+        "source_reason": "new on arXiv; trending on HF Daily Papers"
+      },
+      "lane": "field",
+      "depth": "skim",
+      "score": 0.3146,
+      "why": "This paper addresses the core engineering bottleneck of runtime safety in tool-using agents, moving away from slow autoregressive moderation toward a decoupled state-tracker and parallel scoring mechanism. Since you focus on agent evaluation and multi-step tool use, you will appreciate the concrete ablation showing how isolating task intent from execution history cuts false positives without requiring costly model retraining.",
+      "payoff": "You will understand how to build a low-latency, zero-decoded-token guardrail that can be adapted to new security domains simply by appending typed questions to a frozen forward pass.",
       "led_from": []
     }
   ],
-  "generated_at": "2026-12-05T03:38:12.012303Z",
+  "generated_at": "2026-12-06T02:19:41.659665Z",
   "gap_queries": []
 }
