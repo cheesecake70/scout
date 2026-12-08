@@ -1,59 +1,26 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "picks": [
     {
       "paper": {
-        "id": "2612.06859",
-        "title": "How Far Is a Local Self-Adaptive Agent from Frontier Models on Scientific Code?",
-        "abstract": "Autonomous research agents built on large language models (LLMs) now generate the code behind scientific results, and such code often runs yet is scientifically wrong. To mitigate this, in software engineering, iterative code refinement, which later evolved into self-adaptive agents, is known to improve results on unit-test benchmarks. However, little has been measured on scientific code. In addition, while frontier models lead across benchmarks, open-weight models that run locally have grown capable of narrowing the gap, and they can be used where the data of an ongoing study must stay in-house. Therefore, our main research question is to assess how far a local self-adaptive agent is from frontier models on scientific tasks. In this paper, we introduce LoopLab, a harness that runs a self-adaptive coding agent, which executes code, inspects the outcome, and revises based on feedback. We conducted an experiment of LoopLab on 70 AstroVisBench notebooks with two local models, qwen3.5:122b and qwen3.8:27b, analyzing the revision budget up to 30. We compare each budget against three single-pass frontier models. Our findings show that (1) on output correct of processing tasks, 122B reaches Gemini 3.1 Pro, GPT-6 Sol and Claude Opus 5 within two, three, and five rounds respectively, and by thirty rounds leads all three significantly; (2) the improvement comes early, as both models separate from their first-pass by the second round and no increase after the eighth round is significant; and (3) committing the best round rather than the last round increases runs error-free by up to 22.9% and output correct by up to 15.8%. We also observe an oracle gap, the share of code that runs error-free yet is not output correct, of 8.8% to 35.7% depending on the model, task type and budget. This gap suggests the need to improve the scientific knowledge of agents, which the loop cannot supply.",
+        "id": "2611.03097",
+        "title": "DR Pixel: Page-Native Deep Research with Vision-Language Models",
+        "abstract": "Complex documents such as scientific papers contain rich information in tables, figures, and equations; however, existing deep research (DR) agents typically reduce papers to OCR-extracted text. We instead ask whether vision-language models (VLMs) can enable page-native deep research: directly retrieving and reasoning over rendered document page images. We introduce DR Pixel, the first open-source end-to-end multimodal DR agent that uses rendered page images as its sole retrieval and reasoning unit, operating over a corpus of 1.06M pages. To evaluate this setting, we construct DRPixelBench, a benchmark on scientific papers requiring reasoning over text, figures, tables, and equations. Surprisingly, page-native DR already works well without training, outperforming OCR-based baselines across state-of-the-art models like GPT-5.4, Gemini-3.5-Flash, and Qwen3.6-27B, while requiring fewer tool calls. We next turn to DR training. A key challenge is that teacher trajectories for agentic supervised finetuning are noisy, mixing critical reasoning and action steps with redundant or failed attempts. To address this, we introduce counterfactual credit reweighting, a fine-grained credit assignment method that weights individual reasoning and action steps by their counterfactual contribution to the final answer. Our training improves retrieval recall by about 15 points and final accuracy by over 10 points on DRPixelBench, and likewise outperforms the untrained baseline on four existing benchmarks. On out-of-distribution ViDoRe-V3, DR Pixel comes within 1.8 points of an oracle that is given the gold pages directly. Our results suggest that the conventional OCR-then-retrieve pipeline is not only unnecessary but suboptimal: directly retrieving and reasoning over visual document pages makes complex DR both more effective and more efficient.",
         "authors": [
-          "Wannita Takerngsaksiri",
-          "Manya Mahajan",
-          "Scott Barnett"
+          "Tiansheng Hu",
+          "Yi-Chuan Wang",
+          "James V. Talwar",
+          "Nicholas Tomlin",
+          "Chen Zhao",
+          "Sewon Min"
         ],
-        "published": "2026-12-04",
-        "url": "https://arxiv.org/abs/2612.06859",
-        "pdf_url": "https://arxiv.org/pdf/2612.06859v1",
-        "venue": "arXiv cs.SE",
-        "arxiv_id": "2612.06859",
-        "doi": null,
-        "s2_id": null,
-        "citation_count": null,
-        "influential_citation_count": null,
-        "hf_upvotes": null,
-        "source_lanes": [
-          "niche"
-        ],
-        "source_reason": "new on arXiv"
-      },
-      "lane": "niche",
-      "depth": "deep",
-      "score": 0.5691,
-      "why": "This paper evaluates whether test-time compute loops can compensate for smaller local open-weight models on scientific coding tasks, using a concrete harness called LoopLab. For an ML engineer focused on agent workflows, it provides actionable insights into revision budgets, diminishing returns past eight rounds, and the critical 'oracle gap' where code executes cleanly but yields scientifically incorrect results.",
-      "payoff": "You will understand how local models perform relative to frontier models under iterative self-correction, and you can immediately apply the finding that tracking and committing the best-performing round rather than the final output prevents regression.",
-      "led_from": []
-    },
-    {
-      "paper": {
-        "id": "2611.04104",
-        "title": "ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends",
-        "abstract": "Optimizing accelerator code across hardware architectures is difficult. ML compilers search predefined spaces of schedules and micro-kernels, while LLM-guided optimization can explore alternative algorithms, operator decompositions, and hardware-specific techniques. However, existing LLM agents typically target a single programming interface, toolchain, or accelerator family, focus on kernel-level optimization without model-level transforms, and offer limited reuse of experience across hardware targets. We present ModelBlaster, a Memory-Augmented In-Context Reinforcement Learning (MAIC-RL) framework for optimizing data-parallel kernels and whole models across heterogeneous SIMD and SIMT accelerators. Its mutable policy is a persistent knowledge base updated at inference time by Actor-Critic Textual Gradient Descent (AC-TGD). The knowledge base maps performance states to actions, outcomes, and constraints, enabling experience reuse across kernels, models, and hardware targets. A model-level optimizer uses kernel-level knowledge to inform whole-model decisions. The same optimization loop and knowledge schema support CUDA on NVIDIA GPUs, OpenCL on Qualcomm GPUs, and RVV intrinsics on RISC-V vector cores, with only lowering and measurement layers specific to each target. Compared with PyTorch, ModelBlaster achieves geometric-mean speedups of 1.85x, 5.58x, and 5.18x on KernelBench Levels 1, 2, and 3, and 1.69x on SOL-ExecBench Levels 1 and 2 on a B200 GPU. On Qualcomm Adreno GPUs, it achieves 5.8x over the vendor SDK and 1.7x over Apache TVM; on RISC-V vector cores, it achieves 2.7x over ExecuTorch with XNNPACK across 70 KernelBench problems.",
-        "authors": [
-          "Shengjun Kris Dong",
-          "Dima Nikiforov",
-          "Sahil Modi",
-          "Sana Damani",
-          "Edward Lin",
-          "S. Hari",
-          "Christos Kozyrakis"
-        ],
-        "published": "2026-11-03",
-        "url": "https://www.semanticscholar.org/paper/9a4d7365ab57af54f35f6f7d3fc3e6f049b30d4e",
-        "pdf_url": "https://arxiv.org/pdf/2611.04104",
+        "published": "2026-11-02",
+        "url": "https://www.semanticscholar.org/paper/af970bea2a86d99bbc1e1391867935a8c9c06be0",
+        "pdf_url": "https://arxiv.org/pdf/2611.03097",
         "venue": "arXiv",
-        "arxiv_id": "2611.04104",
+        "arxiv_id": "2611.03097",
         "doi": null,
-        "s2_id": "9a4d7365ab57af54f35f6f7d3fc3e6f049b30d4e",
+        "s2_id": "af970bea2a86d99bbc1e1391867935a8c9c06be0",
         "citation_count": 0,
         "influential_citation_count": 0,
         "hf_upvotes": null,
@@ -62,57 +29,89 @@
         ],
         "source_reason": "S2 recommendation from your reads"
       },
-      "lane": "neighbourhood",
-      "depth": "skim",
-      "score": 0.5479,
-      "why": "This paper tackles agentic optimization and in-context reinforcement learning using a memory-augmented text-gradient framework, aligning closely with your interest in LLM agent workflows. It details a concrete mechanism—Actor-Critic Textual Gradient Descent (AC-TGD)—for updating a persistent knowledge base that maps states to actions across diverse execution targets.",
-      "payoff": "You will understand how to design text-space reinforcement learning loops and mutable knowledge bases that allow LLM agents to generalize optimization strategies across different backends.",
+      "lane": "niche",
+      "depth": "deep",
+      "score": 0.7131,
+      "why": "This paper tackles the multimodal agent bottleneck by replacing traditional OCR-then-retrieve pipelines with page-native VLM reasoning, directly addressing your interest in vision-language integration and tool-use agents. It includes a specific mechanism—counterfactual credit reweighting—to clean up noisy agent trajectories during SFT.",
+      "payoff": "You will understand how to build an end-to-end multimodal deep research agent that reasons directly over raw document images and learn a concrete SFT credit-assignment technique to stabilize your own agentic training loops.",
       "led_from": []
     },
     {
       "paper": {
-        "id": "2612.04464",
-        "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
-        "abstract": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limited evidence of whether agents can reliably fulfill organizational responsibilities under these combined demands. We introduce ORGWorld, a benchmark of 56 simulated company environments, each a full nine-hour workday built around nine business systems, a company handbook, and 15 simulated colleagues. Each workday combines routine operational responsibilities with a cross-department project whose subtasks only colleagues can complete, requiring agents to carry company procedures through dependent steps and maintain progress across responsibilities as new events arrive. We combine expert review and solvability checks with programmatic verification of business outcomes, prohibited actions, and temporal constraints. A workday is solved only when all required responsibilities are completed and no prohibited action occurs. Across 18 frontier models, Claude Fable 5.2 solves 69.6% of workdays and Gemini 4 Carbon solves 55.4%, while 13 models remain below 20%. These results reveal a substantial gap between current frontier agents and the reliability required to carry out organizational work autonomously.",
+        "id": "2608.15703",
+        "title": "HyMem: Hierarchical Context Management for Long-Horizon Agents via Information Isolation",
+        "abstract": "Large language model (LLM) agents often perform poorly on complex, long-horizon tasks because their context becomes increasingly cluttered over time. As interactions accumulate, detailed execution traces and intermediate outputs dominate the context, making it difficult for the model to retain and use high-level planning information. Most existing methods address this issue through compression or retrieval applied to a single, flat context, which does not clearly separate different types of context information and often leads to degraded reasoning. To address this challenge, we propose HyMem, a hierarchical framework that explicitly separates the agent's context into distinct functional layers. HyMem organizes context by function to separate high-level planning from execution and complex analysis. Its isolated reasoning module handles complex subtasks without adding intermediate reasoning traces to the persistent planning context, while its memory management module preserves task progress across context refreshes through structured summaries. These components reduce redundant context accumulation, retain task-critical information, and support coherent long-horizon reasoning within a limited context window. Experiments on GAIA and Browsecomp-plus show that, with DeepSeek-V4, HyMem achieves average Pass@1 scores of 66.7% and 61.3%, outperforming the strongest baseline by 6.1 and 4.7 percentage points, respectively. Further analysis indicates that HyMem effectively controls the growth of the reasoning context, allowing the model to maintain focus and accuracy across complex, long-horizon tasks.",
         "authors": [
-          "Yingpeng Ma",
-          "Yifei Leng",
-          "Yixin Huang",
-          "Yurun Chen",
-          "Chiyu Song",
-          "Shudong Liu",
-          "Jianing Zhao",
-          "Pu Shi",
-          "Xinyi Yang",
-          "Yafu Li",
-          "Jianhao Yan",
-          "Yun Luo",
-          "Dehan Kong",
-          "Derek F. Wong"
+          "Xinqi Wang",
+          "Jin-Wei Xiao",
+          "Sijia Cui",
+          "Hongming Zhang",
+          "Yanna Wang",
+          "Qingyang Zhang",
+          "Bo Xu"
         ],
-        "published": "2026-12-02",
-        "url": "https://arxiv.org/abs/2612.04464",
-        "pdf_url": "https://arxiv.org/pdf/2612.04464",
-        "venue": "arXiv",
-        "arxiv_id": "2612.04464",
+        "published": "2026-08-16",
+        "url": "https://www.semanticscholar.org/paper/db9ab60be776a62cc3be744d28468642bcada5a6",
+        "pdf_url": "https://arxiv.org/pdf/2608.15703",
+        "venue": "arXiv.org",
+        "arxiv_id": "2608.15703",
+        "doi": "10.48550/arXiv.2608.15703",
+        "s2_id": "db9ab60be776a62cc3be744d28468642bcada5a6",
+        "citation_count": 3,
+        "influential_citation_count": 0,
+        "hf_upvotes": null,
+        "source_lanes": [
+          "neighbourhood"
+        ],
+        "source_reason": "cited by 2610.15208"
+      },
+      "lane": "neighbourhood",
+      "depth": "skim",
+      "score": 0.5233,
+      "why": "cited by 2610.15208",
+      "payoff": "Large language model (LLM) agents often perform poorly on complex, long-horizon tasks because their context becomes increasingly cluttered over time. As interactions accumulate, detailed execution traces and intermediate outputs dominate the context, making it difficult for the m…",
+      "led_from": []
+    },
+    {
+      "paper": {
+        "id": "2612.11222",
+        "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
+        "abstract": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by coupling a city-scale traffic simulation with video generation. In a simulation built on lane-level road maps, signal data, and traffic measurements, an LLM server agent turns each natural-language what-if request into an executable program and corrects it based on the simulated outcome, while client agents drive the surrounding vehicles and react only to what they observe. A video generator conditioned on the simulated state and street-view images renders this world from any vehicle, starting at any moment, and the Consensus Cache stores vehicle and scene appearance so that independently generated views show one consistent world. Grounding traffic as well as streets turns a world model into a tool for what-if questions about a real city, such as how drivers would make way for an approaching ambulance.",
+        "authors": [
+          "Hyunwook Choi",
+          "Jungho Lee",
+          "Hyunsung Kim",
+          "Dahyun Chung",
+          "Geon Yeong Park",
+          "Seungryong Kim",
+          "Jin-Hwa Kim",
+          "Dongyoon Han",
+          "Sangdoo Yun"
+        ],
+        "published": "2026-12-07",
+        "url": "https://arxiv.org/abs/2612.11222",
+        "pdf_url": "https://arxiv.org/pdf/2612.11222v1",
+        "venue": "arXiv cs.CV",
+        "arxiv_id": "2612.11222",
         "doi": null,
         "s2_id": null,
         "citation_count": null,
         "influential_citation_count": null,
-        "hf_upvotes": 66,
+        "hf_upvotes": 89,
         "source_lanes": [
-          "field"
+          "field",
+          "niche"
         ],
-        "source_reason": "trending on HF Daily Papers"
+        "source_reason": "new on arXiv; trending on HF Daily Papers"
       },
       "lane": "field",
       "depth": "skim",
-      "score": 0.4724,
-      "why": "trending on HF Daily Papers",
-      "payoff": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limit…",
+      "score": 0.5731,
+      "why": "This paper tackles a core limitation in spatial-temporal video generation by coupling traffic simulation with conditional video diffusion, which directly maps to your interest in multimodal models and agent-driven environments. Rather than relying purely on static appearance conditioning, it introduces a concrete mechanism—using an LLM server agent to translate natural-language what-if queries into executable traffic simulation programs rendered via a consistency cache.",
+      "payoff": "You will understand how to build a text-to-simulation-to-video pipeline that maintains visual and dynamic consistency across independently generated camera views, offering a practical pattern for interactive world modeling.",
       "led_from": []
     }
   ],
-  "generated_at": "2026-12-07T10:34:10.475668Z",
+  "generated_at": "2026-12-08T10:53:32.484120Z",
   "gap_queries": []
 }
