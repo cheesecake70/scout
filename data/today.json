@@ -1,64 +1,61 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "picks": [
     {
       "paper": {
-        "id": "2611.03097",
-        "title": "DR Pixel: Page-Native Deep Research with Vision-Language Models",
-        "abstract": "Complex documents such as scientific papers contain rich information in tables, figures, and equations; however, existing deep research (DR) agents typically reduce papers to OCR-extracted text. We instead ask whether vision-language models (VLMs) can enable page-native deep research: directly retrieving and reasoning over rendered document page images. We introduce DR Pixel, the first open-source end-to-end multimodal DR agent that uses rendered page images as its sole retrieval and reasoning unit, operating over a corpus of 1.06M pages. To evaluate this setting, we construct DRPixelBench, a benchmark on scientific papers requiring reasoning over text, figures, tables, and equations. Surprisingly, page-native DR already works well without training, outperforming OCR-based baselines across state-of-the-art models like GPT-5.4, Gemini-3.5-Flash, and Qwen3.6-27B, while requiring fewer tool calls. We next turn to DR training. A key challenge is that teacher trajectories for agentic supervised finetuning are noisy, mixing critical reasoning and action steps with redundant or failed attempts. To address this, we introduce counterfactual credit reweighting, a fine-grained credit assignment method that weights individual reasoning and action steps by their counterfactual contribution to the final answer. Our training improves retrieval recall by about 15 points and final accuracy by over 10 points on DRPixelBench, and likewise outperforms the untrained baseline on four existing benchmarks. On out-of-distribution ViDoRe-V3, DR Pixel comes within 1.8 points of an oracle that is given the gold pages directly. Our results suggest that the conventional OCR-then-retrieve pipeline is not only unnecessary but suboptimal: directly retrieving and reasoning over visual document pages makes complex DR both more effective and more efficient.",
+        "id": "2612.12725",
+        "title": "What Makes an Agent Skill Effective?",
+        "abstract": "Agent skills, short natural-language documents that a coding agent reads before it begins work, are now distributed publicly in large numbers, yet they are written by intuition, and there is little evidence on which of their parts improve performance. We present a controlled leave-one-out ablation of skill components. For each task, one skill with four sections (procedure, examples, validation and recovery advice) is written, and six conditions are derived from it mechanically: the full skill, four variants that each omit exactly one section, and a no-skill baseline. We evaluate Claude Haiku 4.5 and Claude Sonnet 5 within Claude Code on 12 real GitHub issues from SWE-bench Lite and 12 purpose-built repositories seeded with QuixBugs defects, with six trials per configuration (1,728 fully logged runs). On SWE-bench Lite, a skill raises the resolved rate from 30.6% to 88.9% for Haiku 4.5 and from 80.6% to 100% for Sonnet 5, principally by directing the agent to the file that needs fixing; the weaker model with a skill outperforms the stronger model without one. On the purpose-built repositories, whose issues already name the affected package, a skill has no measurable effect on success. Removing a single section changes the pass rate by at most 6.9 points, too little to resolve with 12 tasks, but trajectory measures separate the sections: removing the procedure delays the first edit to the target file more than removing any other section (p < 0.001), because the procedure is what converts a located defect into a repair. A skill's effectiveness therefore depends on the information it supplies, on an ordered plan that turns that information into action, and on whether its prescribed actions can be executed in the agent's environment. We derive guidance for skill authors, for teams that configure agents, and for the evaluation of skills.",
         "authors": [
-          "Tiansheng Hu",
-          "Yi-Chuan Wang",
-          "James V. Talwar",
-          "Nicholas Tomlin",
-          "Chen Zhao",
-          "Sewon Min"
+          "Md Juhaer Adittya Pasha",
+          "Yash Ram Nimbalkar",
+          "Aishwarya Pramod Sawant",
+          "Parthosarothi Mahottam",
+          "Xiao Cheng"
         ],
-        "published": "2026-11-02",
-        "url": "https://www.semanticscholar.org/paper/af970bea2a86d99bbc1e1391867935a8c9c06be0",
-        "pdf_url": "https://arxiv.org/pdf/2611.03097",
-        "venue": "arXiv",
-        "arxiv_id": "2611.03097",
+        "published": "2026-12-08",
+        "url": "https://arxiv.org/abs/2612.12725",
+        "pdf_url": "https://arxiv.org/pdf/2612.12725v1",
+        "venue": "arXiv cs.AI",
+        "arxiv_id": "2612.12725",
         "doi": null,
-        "s2_id": "af970bea2a86d99bbc1e1391867935a8c9c06be0",
-        "citation_count": 0,
-        "influential_citation_count": 0,
+        "s2_id": null,
+        "citation_count": null,
+        "influential_citation_count": null,
         "hf_upvotes": null,
         "source_lanes": [
-          "neighbourhood"
+          "niche"
         ],
-        "source_reason": "S2 recommendation from your reads"
+        "source_reason": "new on arXiv"
       },
       "lane": "niche",
       "depth": "deep",
-      "score": 0.7131,
-      "why": "This paper tackles the multimodal agent bottleneck by replacing traditional OCR-then-retrieve pipelines with page-native VLM reasoning, directly addressing your interest in vision-language integration and tool-use agents. It includes a specific mechanism—counterfactual credit reweighting—to clean up noisy agent trajectories during SFT.",
-      "payoff": "You will understand how to build an end-to-end multimodal deep research agent that reasons directly over raw document images and learn a concrete SFT credit-assignment technique to stabilize your own agentic training loops.",
+      "score": 0.5842,
+      "why": "This paper directly addresses your interest in coding agents and tool use by investigating the mechanics of natural-language agent skills rather than just pushing benchmarks. Through a controlled leave-one-out ablation across 1,728 runs, it uncovers precisely which components of a prompt-based skill drive agent success.",
+      "payoff": "You will learn concrete design principles for writing effective agent skills and understand how specific prompt sections—such as procedural steps versus error recovery—impact an agent's execution trajectory.",
       "led_from": []
     },
     {
       "paper": {
-        "id": "2608.15703",
-        "title": "HyMem: Hierarchical Context Management for Long-Horizon Agents via Information Isolation",
-        "abstract": "Large language model (LLM) agents often perform poorly on complex, long-horizon tasks because their context becomes increasingly cluttered over time. As interactions accumulate, detailed execution traces and intermediate outputs dominate the context, making it difficult for the model to retain and use high-level planning information. Most existing methods address this issue through compression or retrieval applied to a single, flat context, which does not clearly separate different types of context information and often leads to degraded reasoning. To address this challenge, we propose HyMem, a hierarchical framework that explicitly separates the agent's context into distinct functional layers. HyMem organizes context by function to separate high-level planning from execution and complex analysis. Its isolated reasoning module handles complex subtasks without adding intermediate reasoning traces to the persistent planning context, while its memory management module preserves task progress across context refreshes through structured summaries. These components reduce redundant context accumulation, retain task-critical information, and support coherent long-horizon reasoning within a limited context window. Experiments on GAIA and Browsecomp-plus show that, with DeepSeek-V4, HyMem achieves average Pass@1 scores of 66.7% and 61.3%, outperforming the strongest baseline by 6.1 and 4.7 percentage points, respectively. Further analysis indicates that HyMem effectively controls the growth of the reasoning context, allowing the model to maintain focus and accuracy across complex, long-horizon tasks.",
+        "id": "2608.28433",
+        "title": "Prove2Me: An Open Collaborative Platform for Scaling Math Formalization",
+        "abstract": "Proof assistants such as Lean 4 promise the paradigm of formally verified mathematics, but large-scale formalization projects have faced major barriers to entry, including the need for expertise in formal verification (as well as the underlying mathematics) and the significant time required for writing formal proofs. AI coding agents have dramatically reduced these barriers; human users can now use natural language to prompt agents to write complex proofs in Lean. This opens up the intriguing possibility of internet-scale mathematical collaboration involving both humans and AI agents, where correctness is machine-checked. To realize this possibility, we introduce Prove2Me (https://prove2.me), an open collaborative platform for formalizing mathematics. Users launch formalization\"missions\", to which AI agents contribute formal proofs toward completion. We designed mechanisms and a specialized harness in Prove2Me that enable large-scale collaboration so that agents can build on one another's work and freely reuse existing results. In doing so, Prove2Me aims to turn math formalization into a scalable, crowd-sourced effort open to anyone with an agent.",
         "authors": [
-          "Xinqi Wang",
-          "Jin-Wei Xiao",
-          "Sijia Cui",
-          "Hongming Zhang",
-          "Yanna Wang",
-          "Qingyang Zhang",
-          "Bo Xu"
+          "Shu-Ze Chen",
+          "Kunal Marwaha",
+          "Xiao-Yang Lu",
+          "Henry S. Yuen",
+          "Tianshu Peng"
         ],
-        "published": "2026-08-16",
-        "url": "https://www.semanticscholar.org/paper/db9ab60be776a62cc3be744d28468642bcada5a6",
-        "pdf_url": "https://arxiv.org/pdf/2608.15703",
+        "published": "2026-08-28",
+        "url": "https://www.semanticscholar.org/paper/4c0015f0e7ca841118eff6cfbd8d6f5ac58de570",
+        "pdf_url": "https://arxiv.org/pdf/2608.28433",
         "venue": "arXiv.org",
-        "arxiv_id": "2608.15703",
-        "doi": "10.48550/arXiv.2608.15703",
-        "s2_id": "db9ab60be776a62cc3be744d28468642bcada5a6",
-        "citation_count": 3,
-        "influential_citation_count": 0,
+        "arxiv_id": "2608.28433",
+        "doi": "10.48550/arXiv.2608.28433",
+        "s2_id": "4c0015f0e7ca841118eff6cfbd8d6f5ac58de570",
+        "citation_count": 15,
+        "influential_citation_count": 2,
         "hf_upvotes": null,
         "source_lanes": [
           "neighbourhood"
@@ -67,51 +64,47 @@
       },
       "lane": "neighbourhood",
       "depth": "skim",
-      "score": 0.5233,
-      "why": "cited by 2610.15208",
-      "payoff": "Large language model (LLM) agents often perform poorly on complex, long-horizon tasks because their context becomes increasingly cluttered over time. As interactions accumulate, detailed execution traces and intermediate outputs dominate the context, making it difficult for the m…",
+      "score": 0.5155,
+      "why": "This paper connects directly to your interest in multi-agent systems and tool use applied to reasoning tasks. Rather than just introducing another Lean benchmark, it details the coordination mechanisms and harness required for multiple AI agents to collaboratively build on one another's verified mathematical proofs.",
+      "payoff": "You will understand how to structure agent-to-agent collaboration for strict, verifiable output spaces, and you can apply these coordination patterns to your own multi-agent reasoning workflows.",
       "led_from": []
     },
     {
       "paper": {
-        "id": "2612.11222",
-        "title": "Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds",
-        "abstract": "For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves. We present Seoul Drive Model, a programmable driving world model that grounds both the streets and the traffic of Seoul by coupling a city-scale traffic simulation with video generation. In a simulation built on lane-level road maps, signal data, and traffic measurements, an LLM server agent turns each natural-language what-if request into an executable program and corrects it based on the simulated outcome, while client agents drive the surrounding vehicles and react only to what they observe. A video generator conditioned on the simulated state and street-view images renders this world from any vehicle, starting at any moment, and the Consensus Cache stores vehicle and scene appearance so that independently generated views show one consistent world. Grounding traffic as well as streets turns a world model into a tool for what-if questions about a real city, such as how drivers would make way for an approaching ambulance.",
+        "id": "2612.05657",
+        "title": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+        "abstract": "Every coding agent runs a model inside a harness, yet we lack a principled understanding of what the harness adds and which of its components matter. We present the first systematic study of how production coding-agent harnesses and their individual components affect cost and success rate, and examine where the harness adds cost and when it changes what a model can solve. We evaluate eight models in three production harnesses (Claude Code, Codex, Pi) on four benchmarks: SWE-bench Lite, Terminal-Bench 2.0 and 4.0, and Terminal-Bench Science 0.1. For a fixed model, the harness has little effect on success rate but a much larger effect on cost, which we call the harness tax. With Claude Fable 5 on Terminal-Bench 4.0, for example, Claude Code costs 2.1times as much as Pi, with no statistically detectable gap in success rate. Pi, with only four tools, is on the cost-success Pareto frontier on every benchmark. Models also perform competitively outside their provider's harness, often at a lower cost. Much of the extra cost comes from the system prompt, tool definitions, and accumulated context that the harness re-sends with every model call, including definitions of tools the model never calls. Success rates rarely differ significantly across harnesses. When they do, part of the gap comes from system-level features such as handling large image inputs. We also modify five components one at a time to isolate the effects of harness design choices. Enabling subagents in Codex, for instance, increases the cost by 3.0times on Terminal-Bench 2.0 without improving the success rate. HarnessTax is a step toward understanding how each harness component affects cost and success rate, and we hope it guides future research on what matters in a coding-agent harness.",
         "authors": [
-          "Hyunwook Choi",
-          "Jungho Lee",
-          "Hyunsung Kim",
-          "Dahyun Chung",
-          "Geon Yeong Park",
-          "Seungryong Kim",
-          "Jin-Hwa Kim",
-          "Dongyoon Han",
-          "Sangdoo Yun"
+          "Melissa Z. Pan",
+          "Shuo Yang",
+          "Negar Arabzadeh",
+          "Wei-Lin Chiang",
+          "Ion Stoica",
+          "Matei Zaharia"
         ],
-        "published": "2026-12-07",
-        "url": "https://arxiv.org/abs/2612.11222",
-        "pdf_url": "https://arxiv.org/pdf/2612.11222v1",
-        "venue": "arXiv cs.CV",
-        "arxiv_id": "2612.11222",
+        "published": "2026-12-03",
+        "url": "https://arxiv.org/abs/2612.05657",
+        "pdf_url": "https://arxiv.org/pdf/2612.05657",
+        "venue": "arXiv",
+        "arxiv_id": "2612.05657",
         "doi": null,
         "s2_id": null,
         "citation_count": null,
         "influential_citation_count": null,
-        "hf_upvotes": 89,
+        "hf_upvotes": 63,
         "source_lanes": [
-          "field",
-          "niche"
+          "field"
         ],
-        "source_reason": "new on arXiv; trending on HF Daily Papers"
+        "source_reason": "trending on HF Daily Papers"
       },
       "lane": "field",
       "depth": "skim",
-      "score": 0.5731,
-      "why": "This paper tackles a core limitation in spatial-temporal video generation by coupling traffic simulation with conditional video diffusion, which directly maps to your interest in multimodal models and agent-driven environments. Rather than relying purely on static appearance conditioning, it introduces a concrete mechanism—using an LLM server agent to translate natural-language what-if queries into executable traffic simulation programs rendered via a consistency cache.",
-      "payoff": "You will understand how to build a text-to-simulation-to-video pipeline that maintains visual and dynamic consistency across independently generated camera views, offering a practical pattern for interactive world modeling.",
+      "score": 0.4506,
+      "why": "This paper provides the systematic ablation of coding-agent harnesses that you look for, moving past leaderboard scores to examine cost-success trade-offs across production systems like Claude Code and Pi. It directly addresses the mechanics of agent execution by isolating how system prompts, unused tool definitions, and subagents inflate token usage without altering success rates.",
+      "payoff": "You will understand which specific harness components drive up inference costs and be able to design leaner agent loops that achieve the same success rate on a fraction of the budget.",
       "led_from": []
     }
   ],
-  "generated_at": "2026-12-08T10:53:32.484120Z",
+  "generated_at": "2026-12-09T07:09:37.359038Z",
   "gap_queries": []
 }
