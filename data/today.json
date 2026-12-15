@@ -1,23 +1,55 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "picks": [
     {
       "paper": {
-        "id": "2612.18117",
-        "title": "Beyond Recall: A Fine-Grained Multimodal Benchmark for Agent Memory across Images, Videos, and Documents",
-        "abstract": "Existing agent-memory benchmarks test factual recall from text, while multimodal benchmarks place visual evidence in a single turn or short context. They rarely distribute multimodal evidence across sessions occurring at different times, and their broad task categories make it difficult to evaluate specific memory abilities. We introduce Beyond Recall, a fine-grained benchmark for long-term agent memory containing 1,865 unique images, 85 multi-page PDF documents, and 314 videos. We organize the benchmark into 11 tasks across three dimensions: retrieval, reasoning, and management. Its questions require task-relevant multimodal evidence, reducing the chance of answering them from text alone. We construct the benchmark through a human-in-the-loop pipeline. Human experts create evidence, distractors, questions, and answers from real-world multimodal materials, while language models summarize topics and adapt context from open-source datasets into multi-session conversations. Human reviewers then check the resulting examples for evidence grounding, consistency, ambiguity, and answer leakage. Beyond Recall contains 1,163 long-term conversation trajectories, 1,269 question-answer pairs, and 23,775 timestamped sessions. We evaluate agent-memory frameworks, retrieval-augmented pipelines, and full-context baselines under a unified protocol. Performance varies greatly across memory abilities, and no single method performs best on all tasks. Across the evaluated retrieval and memory systems, complete evidence access averages 70.0%, yet average answer accuracy on these cases is only 40.7%. Together with our error analysis, this gap shows that current systems still struggle to use multimodal evidence effectively and combine information across sessions.",
+        "id": "2306.05424",
+        "title": "Video-ChatGPT: Towards Detailed Video Understanding via Large Vision and Language Models",
+        "abstract": "Conversation agents fueled by Large Language Models (LLMs) are providing a new way to interact with visual data. While there have been initial attempts for image-based conversation models, this work addresses the under-explored field of \\emph{video-based conversation} by introducing Video-ChatGPT. It is a multimodal model that merges a video-adapted visual encoder with an LLM. The resulting model is capable of understanding and generating detailed conversations about videos. We introduce a new dataset of 100,000 video-instruction pairs used to train Video-ChatGPT acquired via manual and semi-automated pipeline that is easily scalable and robust to label noise. We also develop a quantitative evaluation framework for video-based dialogue models to objectively analyze the strengths and weaknesses of video-based dialogue models. Code: https://github.com/mbzuai-oryx/Video-ChatGPT.",
         "authors": [
-          "Chenyu Wang",
-          "Junkai Chen",
-          "Zhongkai Xue",
-          "Zhetao Guo",
-          "Shu Wu"
+          "Muhammad Maaz",
+          "Hanoona Rasheed",
+          "Salman H. Khan",
+          "F. Khan"
         ],
-        "published": "2026-12-11",
-        "url": "https://arxiv.org/abs/2612.18117",
-        "pdf_url": "https://arxiv.org/pdf/2612.18117v1",
+        "published": "2023-06-08",
+        "url": "https://www.semanticscholar.org/paper/bf7025a2e5dbb3c09deae02a1aa98a256ca559e2",
+        "pdf_url": "http://arxiv.org/pdf/2306.05424",
+        "venue": "Annual Meeting of the Association for Computational Linguistics",
+        "arxiv_id": "2306.05424",
+        "doi": "10.48550/arXiv.2306.05424",
+        "s2_id": "bf7025a2e5dbb3c09deae02a1aa98a256ca559e2",
+        "citation_count": 1473,
+        "influential_citation_count": 189,
+        "hf_upvotes": null,
+        "source_lanes": [],
+        "source_reason": "essential on 'vision-language and generative image/video models'"
+      },
+      "lane": "essential",
+      "depth": "deep",
+      "score": 1.0,
+      "why": "This paper establishes the foundational pipeline for extending image-based VLMs to handle temporal video data through a spatiotemporal adapter and an instruction-tuning dataset. It details the exact data curation and alignment mechanics that subsequent video dialogue architectures build upon.",
+      "payoff": "You will understand how to construct a robust video-instruction tuning dataset and adapt a standard image encoder to process sequential frames for conversational agents.",
+      "led_from": []
+    },
+    {
+      "paper": {
+        "id": "2612.21016",
+        "title": "El Agente Creativo: The Many Ways an Idea Begins",
+        "abstract": "An autonomous research agent should not only automate established workflows: it should also propose research ideas on its own. When one agent handles both ideation and implementation, should it write the ideas itself or direct separate calls to write them? We introduce El Agente Creativo to study this division of work. In El Agente Creativo, a coding agent runs ideation as a campaign: it commissions each idea from a separate Writer call that starts with fresh context, and it adapts directions and literature searches to population-level feedback. The controller cannot author or edit ideas, rank the final portfolio, or invoke selection; an external selector chooses the finalists. To assess idea quality, we ask language-model judges to choose between two finalists, one from each method. We report the preference rate minus 50% in percentage points (pp). When each method produces the same number of ideas, independent writing was preferred to writing and self-selection by a single coding agent (+33.3 to +43.2pp across model families). El Agente Creativo was preferred to a baseline that simply generates four times as many raw ideas (120 vs. 30) (+23.2pp), and to a fixed pipeline that commits its directions before generation (+16.0pp). Our findings suggest that autonomous research agents should delegate the development of individual ideas to independent writers and use feedback on the growing pool to decide what to explore next.",
+        "authors": [
+          "Zijian Zhang",
+          "Jérôme F. Gonthier",
+          "Kouhei Nakaji",
+          "Alex Zook",
+          "Alán Aspuru-Guzik",
+          "Varinia Bernales"
+        ],
+        "published": "2026-12-13",
+        "url": "https://arxiv.org/abs/2612.21016",
+        "pdf_url": "https://arxiv.org/pdf/2612.21016v1",
         "venue": "arXiv cs.AI",
-        "arxiv_id": "2612.18117",
+        "arxiv_id": "2612.21016",
         "doi": null,
         "s2_id": null,
         "citation_count": null,
@@ -29,36 +61,48 @@
         "source_reason": "new on arXiv"
       },
       "lane": "niche",
-      "depth": "deep",
-      "score": 0.5951,
-      "why": "This paper addresses agent memory and long-context reasoning over multi-session multimodal data, directly aligning with your focus on agent evaluation and memory. It includes concrete error analyses and baselines rather than just a leaderboard, breaking down performance across 11 distinct memory tasks.",
-      "payoff": "You will understand the specific failure modes of current multimodal RAG and agent memory systems—such as the substantial gap between evidence retrieval and actual answer synthesis—giving you clearer targets for evaluating your own agent architectures.",
+      "depth": "skim",
+      "score": 0.6102,
+      "why": "This paper investigates how to structure multi-agent workflows for autonomous research and ideation, specifically testing whether separating ideation into independent context windows prevents self-reinforcement loops. It directly addresses agent system architecture—a key mechanism for multi-agent coordination—by comparing single-agent monolithic generation against isolated writer calls guided by population-level feedback.",
+      "payoff": "You will understand how to design multi-agent ideation loops using isolated context calls and population feedback, and you can apply this exact delegation pattern to prevent context pollution in your own agentic pipelines.",
       "led_from": []
     },
     {
       "paper": {
-        "id": "2601.15808",
-        "title": "Inference-Time Scaling of Verification: Self-Evolving Deep Research Agents via Test-Time Rubric-Guided Verification",
-        "abstract": "Recent advances in Deep Research Agents (DRAs) are transforming automated knowledge discovery and problem-solving. While the majority of existing efforts focus on enhancing policy capabilities via post-training, we propose an alternative paradigm: self-evolving the agent's ability by iteratively verifying the policy model's outputs, guided by meticulously crafted rubrics. This approach gives rise to the inference-time scaling of verification, wherein an agent self-improves by evaluating its generated answers to produce iterative feedback and refinements. We derive the rubrics based on an automatically constructed DRA Failure Taxonomy, which systematically classifies agent failures into five major categories and thirteen sub-categories. We present DeepVerifier, a rubrics-based outcome reward verifier that leverages the asymmetry of verification and outperforms vanilla agent-as-judge and LLM judge baselines by 12%-48% in meta-evaluation F1 score. To enable practical self-evolution, DeepVerifier integrates as a plug-and-play module during test-time inference. The verifier produces detailed rubric-based feedback, which is fed back to the agent for iterative bootstrapping, refining responses without additional training. This test-time scaling delivers 8%-11% accuracy gains on challenging subsets of GAIA and XBench-DeepSearch when powered by capable closed-source LLMs. Finally, to support open-source advancement, we release DeepVerifier-4K, a curated supervised fine-tuning dataset of 4,646 high-quality agent steps focused on DRA verification. These examples emphasize reflection and self-critique, enabling open models to develop robust verification capabilities.",
+        "id": "2602.02486",
+        "title": "RE-TRAC: REcursive TRAjectory Compression for Deep Search Agents",
+        "abstract": "LLM-based deep research agents are largely built on the ReAct framework. This linear design makes it difficult to revisit earlier states, branch into alternative search directions, or maintain global awareness under long contexts, often leading to local optima, redundant exploration, and inefficient search. We propose Re-TRAC, an agentic framework that performs cross-trajectory exploration by generating a structured state representation after each trajectory to summarize evidence, uncertainties, failures, and future plans, and conditioning subsequent trajectories on this state representation. This enables iterative reflection and globally informed planning, reframing research as a progressive process. Empirical results show that Re-TRAC consistently outperforms ReAct by 15-20% on BrowseComp with frontier LLMs. For smaller models, we introduce Re-TRAC-aware supervised fine-tuning, achieving state-of-the-art performance at comparable scales. Notably, Re-TRAC shows a monotonic reduction in tool calls and token usage across rounds, indicating progressively targeted exploration driven by cross-trajectory reflection rather than redundant search.",
         "authors": [
-          "Yuxuan Wan",
-          "Tianqing Fang",
-          "Zai-Tang Li",
-          "Yin-Tong Huo",
-          "Wen-Xuan Wang",
-          "Hai-Tao Mi",
-          "Dong Yu",
-          "Michael R. Lyu"
+          "Jialiang Zhu",
+          "Gong-Rui Zhang",
+          "Xiaolong Ma",
+          "Lin Xu",
+          "Miaosen Zhang",
+          "Ruiqi Yang",
+          "Song Wang",
+          "Kai Qiu",
+          "Zhi-Rong Wu",
+          "Qi Dai",
+          "Rui Ma",
+          "Bei Liu",
+          "Yi-Fan Yang",
+          "Chong Luo",
+          "Zheng-Yuan Yang",
+          "Lin-Jie Li",
+          "Lijuan Wang",
+          "Weizhu Chen",
+          "Xin Geng",
+          "Baining Guo"
         ],
-        "published": "2026-01-22",
-        "url": "https://www.semanticscholar.org/paper/1c938ea84ad551a0283f7e989563d54e2dfc9f7d",
-        "pdf_url": "https://arxiv.org/pdf/2601.15808",
-        "venue": "Annual Meeting of the Association for Computational Linguistics",
-        "arxiv_id": "2601.15808",
-        "doi": "10.48550/arXiv.2601.15808",
-        "s2_id": "1c938ea84ad551a0283f7e989563d54e2dfc9f7d",
-        "citation_count": 31,
-        "influential_citation_count": 2,
+        "published": "2026-02-02",
+        "url": "https://www.semanticscholar.org/paper/f63a417f0f7b7e79f3756b9458ad2859dd7e2c8e",
+        "pdf_url": "https://arxiv.org/pdf/2602.02486",
+        "venue": "arXiv.org",
+        "arxiv_id": "2602.02486",
+        "doi": "10.48550/arXiv.2602.02486",
+        "s2_id": "f63a417f0f7b7e79f3756b9458ad2859dd7e2c8e",
+        "citation_count": 19,
+        "influential_citation_count": 0,
         "hf_upvotes": null,
         "source_lanes": [
           "neighbourhood"
@@ -67,42 +111,12 @@
       },
       "lane": "neighbourhood",
       "depth": "skim",
-      "score": 0.5555,
-      "why": "This paper addresses the core challenge of agent reasoning and test-time compute by introducing a rubric-guided verification loop rather than relying solely on expensive post-training. It gives you a concrete, plug-and-play mechanism for inference-time self-correction that you can immediately test via an API using existing frontier models.",
-      "payoff": "You will understand how to structure a failure-taxonomy-driven rubric for deep research agents and learn how to implement iterative self-correction loops at inference time to boost agent reliability.",
-      "led_from": []
-    },
-    {
-      "paper": {
-        "id": "2612.16318",
-        "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
-        "abstract": "We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities. We target healthcare workflows in which models must interpret evolving evidence, decide what to query, and act in the environment to deliver results. To support this setting, we use a multi-stage pipeline that progressively moves from knowledge acquisition to clinical decision execution: (1) pretraining on mixed medical and general corpora for a broad knowledge foundation, including a curated 2.4T-token medical corpus, (2) midtraining connects clinical evidence, diagnostic reasoning, and agent interaction through diagnostic paths, case reports, and tool-use trajectories, and (3) post-training turns medical reasoning, behavior alignment, and long-horizon interaction into verifiable tasks. LingSante-3.1-flash thus learns evidence-grounded judgment and state-dependent action rather than isolated capabilities. We then integrate capabilities from specialized reinforcement learning into a single model using multi-teacher on-policy distillation (MOPD), addressing both imbalances across tasks and conflicts in teacher supervision, and introduce exploratory MOPD (E-MOPD) to preserve valid student solutions that differ from teacher-preferred formulations. Across extensive evaluations, LingSante-3.1-flash shows strong performance on complex reasoning and agentic tasks in both medical and general domains. Model weights are available at https://huggingface.co/inclusionAI/LingSante-3.1-flash.",
-        "authors": [
-          "LingSante Team"
-        ],
-        "published": "2026-12-10",
-        "url": "https://arxiv.org/abs/2612.16318",
-        "pdf_url": "https://arxiv.org/pdf/2612.16318",
-        "venue": "arXiv",
-        "arxiv_id": "2612.16318",
-        "doi": null,
-        "s2_id": null,
-        "citation_count": null,
-        "influential_citation_count": null,
-        "hf_upvotes": 89,
-        "source_lanes": [
-          "field"
-        ],
-        "source_reason": "trending on HF Daily Papers"
-      },
-      "lane": "field",
-      "depth": "skim",
-      "score": 0.5907,
-      "why": "This paper directly addresses your focus on post-training and multi-step reasoning by detailing a concrete recipe for combining RL with multi-teacher on-policy distillation (MOPD). The inclusion of exploratory MOPD (E-MOPD) provides a clear mechanism for preventing student collapse when teachers disagree, moving beyond standard leaderboard metrics.",
-      "payoff": "You will understand how to implement multi-teacher on-policy distillation to align models on complex reasoning tasks without losing novel solution paths. You can immediately apply these distillation strategies to your own smaller reasoning or agentic pipelines.",
+      "score": 0.5519,
+      "why": "This paper tackles the exact long-context and reasoning bottlenecks of linear ReAct agent loops that you care about, moving beyond simple leaderboards by introducing a concrete mechanism for cross-trajectory state compression. It gives you a principled way to manage context and branching without getting stuck in local optima, making it directly relevant to your work on agent architectures.",
+      "payoff": "You will understand how to implement structured state representations between trajectories to eliminate redundant tool calls and token waste. You can immediately apply the proposed SFT strategy to adapt smaller models for multi-round, reflective exploration.",
       "led_from": []
     }
   ],
-  "generated_at": "2026-12-14T08:17:13.343143Z",
+  "generated_at": "2026-12-15T05:42:21.529122Z",
   "gap_queries": []
 }
