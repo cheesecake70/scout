@@ -1,26 +1,64 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "picks": [
     {
       "paper": {
-        "id": "2611.03097",
-        "title": "DR Pixel: Page-Native Deep Research with Vision-Language Models",
-        "abstract": "Complex documents such as scientific papers contain rich information in tables, figures, and equations; however, existing deep research (DR) agents typically reduce papers to OCR-extracted text. We instead ask whether vision-language models (VLMs) can enable page-native deep research: directly retrieving and reasoning over rendered document page images. We introduce DR Pixel, the first open-source end-to-end multimodal DR agent that uses rendered page images as its sole retrieval and reasoning unit, operating over a corpus of 1.06M pages. To evaluate this setting, we construct DRPixelBench, a benchmark on scientific papers requiring reasoning over text, figures, tables, and equations. Surprisingly, page-native DR already works well without training, outperforming OCR-based baselines across state-of-the-art models like GPT-5.4, Gemini-3.5-Flash, and Qwen3.6-27B, while requiring fewer tool calls. We next turn to DR training. A key challenge is that teacher trajectories for agentic supervised finetuning are noisy, mixing critical reasoning and action steps with redundant or failed attempts. To address this, we introduce counterfactual credit reweighting, a fine-grained credit assignment method that weights individual reasoning and action steps by their counterfactual contribution to the final answer. Our training improves retrieval recall by about 15 points and final accuracy by over 10 points on DRPixelBench, and likewise outperforms the untrained baseline on four existing benchmarks. On out-of-distribution ViDoRe-V3, DR Pixel comes within 1.8 points of an oracle that is given the gold pages directly. Our results suggest that the conventional OCR-then-retrieve pipeline is not only unnecessary but suboptimal: directly retrieving and reasoning over visual document pages makes complex DR both more effective and more efficient.",
+        "id": "2612.34765",
+        "title": "PaperTrail: Learning to Conduct Scientific Inquiry through Evidence-Grounded Tool Use",
+        "abstract": "Scientific research requires agents to retrieve literature, interpret multimodal content, and synthesize evidence across papers. However, we observe three main challenges in developing such agents: (1) the scarcity of high-quality multimodal tasks requiring cross-paper and cross-figure evidence integration, (2) the lack of reliable task verification and effective tool-use trajectories, and (3) the limited availability of capable scientific research agents. To address these challenges, we propose EviTrace, a pipeline that constructs complex, evidence-grounded research tasks through collaborative generation and verification, ensuring unambiguous visual references and essential evidence integration. We further collect verified tool-use trajectories through real-tool rollouts and systematic filtering. We train two \\textbf{PaperTrail agents by fine-tuning Qwen3.5-4B and Ministral 3 8B on these trajectories and then applying direct preference optimization. Both agents improve on their respective backbones across EpiBench, PaperMind, and the scientific-paper subset of MM-BrowseComp. The Qwen3.5 variant achieves state-of-the-art performance among the models up to 8B in our evaluation and outperforms the 35B Sage-A1.5 on three of four PaperMind tasks.",
         "authors": [
-          "Tiansheng Hu",
-          "Yi-Chuan Wang",
-          "James V. Talwar",
-          "Nicholas Tomlin",
-          "Chen Zhao",
-          "Sewon Min"
+          "Xuan Dong",
+          "Huanyang Zheng",
+          "Tianhao Niu",
+          "Zhe Han",
+          "Yixuan Zhang",
+          "Xinda Liu",
+          "Lingtao Liang",
+          "Qiguang Chen",
+          "Qingfu Zhu",
+          "Wanxiang Che"
         ],
-        "published": "2026-11-02",
-        "url": "https://www.semanticscholar.org/paper/af970bea2a86d99bbc1e1391867935a8c9c06be0",
-        "pdf_url": "https://arxiv.org/pdf/2611.03097",
-        "venue": "arXiv",
-        "arxiv_id": "2611.03097",
+        "published": "2026-12-21",
+        "url": "https://arxiv.org/abs/2612.34765",
+        "pdf_url": "https://arxiv.org/pdf/2612.34765v1",
+        "venue": "arXiv cs.AI",
+        "arxiv_id": "2612.34765",
         "doi": null,
-        "s2_id": "af970bea2a86d99bbc1e1391867935a8c9c06be0",
+        "s2_id": null,
+        "citation_count": null,
+        "influential_citation_count": null,
+        "hf_upvotes": null,
+        "source_lanes": [
+          "niche"
+        ],
+        "source_reason": "new on arXiv"
+      },
+      "lane": "niche",
+      "depth": "deep",
+      "score": 0.6296,
+      "why": "This paper tackles the exact intersection of multimodal tool use and post-training alignment you focus on, specifically using DPO on verified tool-use trajectories to teach smaller models complex scientific inquiry. Because it provides concrete ablations on fine-tuning open-weight 4B and 8B backbones, it directly offers methods you can reproduce and test on a single GPU.",
+      "payoff": "You will understand how to construct unambiguous, evidence-grounded multimodal research tasks and apply filtering plus DPO to bootstrap small language models into strong scientific agents.",
+      "led_from": []
+    },
+    {
+      "paper": {
+        "id": "2612.30523",
+        "title": "VideoAHE: Annotation-Free Harness Evolution for Multi-Task Video Understanding",
+        "abstract": "The performance of multimodal large language model (MLLM) systems on video understanding depends on both the model and its harness. Recent work employs a coding agent to iteratively propose, evaluate, and retain harness variants. However, current methods face three limitations: overfitting to a single pre-selected dataset, yielding dataset-specific rather than generalizable gains; lacking prior knowledge to navigate vast search spaces and open-world exploration; and retaining revisions whenever repairs outnumber regressions, regardless of actual capability gains. To address these issues, we propose VideoAHE, a framework that evolves video harnesses directly from unannotated videos. For video question answering, temporal grounding, and retrieval, it automatically generates and verifies evidence-grounded tasks from raw videos. Evolution then proceeds in two stages: an exploration stage actively interacts with the open world, examining the impact of individual component modifications before committing to an evolution direction, and an evolution stage retains a revision only if it passes newly generated validation tasks. Across all three tasks, the evolved harnesses consistently outperform their seeds on multiple external benchmarks never used during evolution, under a cumulative input-token budget matched to the seeds. These results demonstrate the effectiveness and generalizability of VideoAHE for harness evolution.",
+        "authors": [
+          "Wen-Hao Zhang",
+          "Jia-Qi W. Ma",
+          "Yuxuan Chen",
+          "Kuan-Wei Lin",
+          "Ge Li"
+        ],
+        "published": "2026-12-18",
+        "url": "https://www.semanticscholar.org/paper/2ec6c11bfde3e321d4d47f355291c1f4cbe16155",
+        "pdf_url": "https://arxiv.org/pdf/2612.30523",
+        "venue": "arXiv",
+        "arxiv_id": "2612.30523",
+        "doi": null,
+        "s2_id": "2ec6c11bfde3e321d4d47f355291c1f4cbe16155",
         "citation_count": 0,
         "influential_citation_count": 0,
         "hf_upvotes": null,
@@ -29,98 +67,50 @@
         ],
         "source_reason": "S2 recommendation from your reads"
       },
-      "lane": "niche",
-      "depth": "deep",
-      "score": 0.7131,
-      "why": "S2 recommendation from your reads",
-      "payoff": "Complex documents such as scientific papers contain rich information in tables, figures, and equations; however, existing deep research (DR) agents typically reduce papers to OCR-extracted text. We instead ask whether vision-language models (VLMs) can enable page-native deep rese…",
-      "led_from": []
-    },
-    {
-      "paper": {
-        "id": "2608.15703",
-        "title": "HyMem: Hierarchical Context Management for Long-Horizon Agents via Information Isolation",
-        "abstract": "Large language model (LLM) agents often perform poorly on complex, long-horizon tasks because their context becomes increasingly cluttered over time. As interactions accumulate, detailed execution traces and intermediate outputs dominate the context, making it difficult for the model to retain and use high-level planning information. Most existing methods address this issue through compression or retrieval applied to a single, flat context, which does not clearly separate different types of context information and often leads to degraded reasoning. To address this challenge, we propose HyMem, a hierarchical framework that explicitly separates the agent's context into distinct functional layers. HyMem organizes context by function to separate high-level planning from execution and complex analysis. Its isolated reasoning module handles complex subtasks without adding intermediate reasoning traces to the persistent planning context, while its memory management module preserves task progress across context refreshes through structured summaries. These components reduce redundant context accumulation, retain task-critical information, and support coherent long-horizon reasoning within a limited context window. Experiments on GAIA and Browsecomp-plus show that, with DeepSeek-V4, HyMem achieves average Pass@1 scores of 66.7% and 61.3%, outperforming the strongest baseline by 6.1 and 4.7 percentage points, respectively. Further analysis indicates that HyMem effectively controls the growth of the reasoning context, allowing the model to maintain focus and accuracy across complex, long-horizon tasks.",
-        "authors": [
-          "Xin-Qi Wang",
-          "Jin-Wei Xiao",
-          "Sijia Cui",
-          "Hongming Zhang",
-          "Yan-Na Wang",
-          "Qingyang Zhang",
-          "Bo Xu"
-        ],
-        "published": "2026-08-16",
-        "url": "https://www.semanticscholar.org/paper/db9ab60be776a62cc3be744d28468642bcada5a6",
-        "pdf_url": "https://arxiv.org/pdf/2608.15703",
-        "venue": "arXiv.org",
-        "arxiv_id": "2608.15703",
-        "doi": "10.48550/arXiv.2608.15703",
-        "s2_id": "db9ab60be776a62cc3be744d28468642bcada5a6",
-        "citation_count": 4,
-        "influential_citation_count": 0,
-        "hf_upvotes": null,
-        "source_lanes": [
-          "neighbourhood"
-        ],
-        "source_reason": "cited by 2610.15208"
-      },
       "lane": "neighbourhood",
       "depth": "skim",
-      "score": 0.5233,
-      "why": "This paper directly addresses the degradation of long-horizon agent reasoning caused by context clutter, a core challenge in managing multi-step agent workflows. Unlike standard RAG or flat compression, it introduces a clean architectural mechanism—functional layer separation and isolated reasoning—that prevents intermediate traces from poisoning the persistent planning context.",
-      "payoff": "You will understand how to structure hierarchical memory layers for long-horizon agents and can immediately apply this information-isolation pattern to prevent context degradation in your own tool-using agent loops.",
+      "score": 0.5185,
+      "why": "This paper addresses the common failure mode of agentic pipeline optimization—overfitting to static benchmarks—by introducing an annotation-free evolution loop for video MLLM harnesses. For an ML engineer working on multimodal agents, the explicit separation into an open-world exploration phase and a verification-gated evolution stage provides a concrete recipe for automating tool and prompt refinement without manual data labeling.",
+      "payoff": "You will understand how to construct an automated harness optimization loop that uses raw unannotated data to generate its own validation tasks, preventing regression during agent iteration.",
       "led_from": []
     },
     {
       "paper": {
-        "id": "2612.19990",
-        "title": "Can Video Generation Models Really Learn to Reason?",
-        "abstract": "Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can video generation models really learn to reason through post-training, or do they merely fit familiar task patterns? To answer this, we build VideoGym to train and evaluate models across seven generalization levels. It verifies the full video frame by frame, measuring generalization from trained tasks to combined rules, new tasks in the same categories, and another benchmark. Across these levels, tested base models can hardly complete our reasoning tasks, scoring near zero; post-trained models improve only within familiar task patterns and drop near zero on unseen tasks and on combined rules, even when each rule is mastered alone. The same generalization boundary holds across different model backbones, training sets, and SFT or RLVR post-training. Thus, current video generation models cannot really learn to reason through post-training alone: they replay familiar task patterns and remain visual renderers. Because standard video pretraining mainly teaches models to render described scenes rather than work out unknown solutions, our results suggest that building visual reasoners will likely require large-scale pretraining on visual reasoning tasks.",
+        "id": "2612.34628",
+        "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
+        "abstract": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it. Yet most multi-agent systems hand the work to the whole team but leave the organizing to a single mind: a designer who fixes roles, team size, or information flow in advance, or an orchestrator who decides for everyone. In long-horizon tasks, organizing outgrows a single mind just as the work does: the right organization shifts with progress that no designer can foresee and no orchestrator can follow. We introduce Self-Managing Agent Teams (SMAT), in which organizing, like the work itself, belongs to the whole team. Every member holds equal authority to shape the team, deciding when members join, pause, resume, and leave. Every member can also change what the team knows, curating shared context to keep it current. Across ProgramBench, SWE-sweep, and Terminal-Bench 4.1, SMAT surpasses independent runs in aggregate as well as orchestrator-led and fixed-size decentralized teams at no greater cost, beating 32-agent teams by 8.9 points at 43% lower cost on ProgramBench. To test whether agent teams can surpass in hours what human experts build over years, we tasked SMAT with building an SMT solver from scratch: in three hours, it outscored all five SMT-COMP 2026 track winners with up to 147 active agents. As members reorganize the team to fit the work and in turn reshape the work to fit the team, SMAT shows that collective intelligence emerges when organizing becomes as collective as the work itself.",
         "authors": [
-          "Hongji Chen",
-          "Jingqi Tong",
-          "Hangcheng Li",
-          "Mingzhe Li",
-          "Yurong Mou",
-          "Yongzhuo Yang",
-          "Haowei Zhang",
-          "Zile Wang",
-          "Zhide Xie",
-          "Shenling Qiu",
-          "Ke Chen",
-          "Xiaomeng Hu",
-          "Chenglin Li",
-          "Shihan Dou",
-          "Hokin Deng",
-          "Yining Zheng",
-          "Tsung-Yi Ho",
-          "Jun Zhao",
-          "Xinchi Chen"
+          "Xinglang Zhang",
+          "Hang Li",
+          "Donglin Bai",
+          "Yiqiu Guo",
+          "Xueting Han",
+          "Jing Bai"
         ],
-        "published": "2026-12-12",
-        "url": "https://arxiv.org/abs/2612.19990",
-        "pdf_url": "https://arxiv.org/pdf/2612.19990",
-        "venue": "arXiv",
-        "arxiv_id": "2612.19990",
+        "published": "2026-12-21",
+        "url": "https://arxiv.org/abs/2612.34628",
+        "pdf_url": "https://arxiv.org/pdf/2612.34628v1",
+        "venue": "arXiv cs.AI",
+        "arxiv_id": "2612.34628",
         "doi": null,
         "s2_id": null,
         "citation_count": null,
         "influential_citation_count": null,
-        "hf_upvotes": 61,
+        "hf_upvotes": 178,
         "source_lanes": [
+          "niche",
           "field"
         ],
-        "source_reason": "trending on HF Daily Papers"
+        "source_reason": "new on arXiv; trending on HF Daily Papers"
       },
       "lane": "field",
       "depth": "skim",
-      "score": 0.4379,
-      "why": "trending on HF Daily Papers",
-      "payoff": "Recent studies suggest that pretrained video generation models already have visual reasoning potential, and apply post-training to develop generalizable reasoning. Yet a core question remains: can video generation models really learn to reason through post-training, or do they me…",
+      "score": 1.0345,
+      "why": "You focus on multi-agent systems and agent evaluation, specifically moving away from rigid orchestrator patterns. This paper provides a concrete mechanism where agents dynamically manage team size and information flow through decentralized authority rather than fixed graphs.",
+      "payoff": "You will understand how to implement dynamic team restructuring during long-horizon tasks and see how shared-context curation cuts compute costs while improving performance on coding benchmarks.",
       "led_from": []
     }
   ],
-  "generated_at": "2026-12-22T08:01:46.088617Z",
+  "generated_at": "2026-12-23T01:48:20.405743Z",
   "gap_queries": []
 }
